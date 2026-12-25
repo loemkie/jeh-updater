@@ -1,0 +1,28 @@
+# ============================================================
+# ktg-updater 自动升级配置文件
+# 说明：本文件必须与 ktg-updater.exe 放在同一目录下
+# ============================================================
+
+# 远端服务器配置（与 download-plt.bat 保持一致）
+remote_host = "47.110.62.154"
+username = "root"
+remote_jar = "/home/tuan/web/ktg-admin.jar"
+
+# 本机 SSH 私钥路径（注意 Windows 路径使用双反斜杠 \\ 或正斜杠 /）
+private_key = "C:\\Users\\loemk\\.ssh\\id_rsa"
+
+# 本地 jar 文件名与备份目录（相对于 exe 所在目录）
+local_jar = "ktg-admin.jar"
+backup_dir = "version"
+
+# 最多保留的历史备份数量（设为 0 表示不自动清理）
+max_backups = 10
+
+# 轮询检查间隔（秒），默认 60 秒（每 1 分钟检查一次）
+check_interval_secs = 60
+
+# 防半包确认等待时间（秒）：检测到远端文件变化后等待几秒再复核 MD5
+stability_wait_secs = 3
+
+# 升级完成后的启动命令（按实际 JVM 参数修改；不需要自动重启则留空 ""）
+start_cmd = "javaw -Xms512m -Xmx1024m -jar ktg-admin.jar"
