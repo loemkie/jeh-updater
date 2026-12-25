@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 echo ==========================================
-echo   正在编译 ktg-updater (可视化单文件版)
+echo   正在编译 ktg-updater (命令行单文件版)
 echo ==========================================
 
 where cargo >nul 2>&1
