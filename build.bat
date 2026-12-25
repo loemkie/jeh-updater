@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 echo ==========================================
-echo   正在编译 ktg-updater (Release 单文件)
+echo   正在编译 ktg-updater (可视化单文件版)
 echo ==========================================
 
 where cargo >nul 2>&1
@@ -23,7 +23,5 @@ copy /Y "target\release\ktg-updater.exe" "release_dist\ktg-updater.exe" >nul
 copy /Y "config.toml" "release_dist\config.toml" >nul
 
 echo.
-echo [成功] 编译完成！交付文件已整理至 release_dist\ 目录：
-echo   - release_dist\ktg-updater.exe
-echo   - release_dist\config.toml
+echo [成功] 编译完成！交付文件已整理至 release_dist\ 目录
 pause

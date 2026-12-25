@@ -1,11 +1,12 @@
 [package]
 name = "ktg-updater"
-version = "1.0.0"
+version = "1.2.0"
 edition = "2021"
-description = "Windows 后台自动升级工具（适用于 ktg-admin.jar）"
+description = "Windows 可视化前后端自动升级工具（ktg-admin.jar + dist.zip）"
 
 [dependencies]
 chrono = "0.4"
+eframe = "0.29.1"
 md5 = "0.7"
 serde = { version = "1.0", features = ["derive"] }
 toml = "0.8"
