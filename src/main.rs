@@ -1286,7 +1286,27 @@ impl eframe::App for UpdaterApp {
     }
 }
 
-fn main() -> eframe::Result<()> {
+fn write_raw_log(base_dir: &Path, msg: &str) {
+    let ts = Local::now().format("%Y-%m-%d %H:%M:%S");
+    let log_path = base_dir.join("updater.log");
+    if let Ok(mut file) = OpenOptions::new().create(true).append(true).open(&log_path) {
+        let _ = writeln!(file, "[{}] {}", ts, msg);
+    }
+}
+
+fn main() {
+    let base_dir = env::current_exe()
+        .ok()
+        .and_then(|p| p.parent().map(|d| d.to_path_buf()))
+        .unwrap_or_else(|| env::current_dir().unwrap_or_else(|_| PathBuf::from(".")));
+
+    let panic_dir = base_dir.clone();
+    std::panic::set_hook(Box::new(move |info| {
+        write_raw_log(&panic_dir, &format!("程序发生致命异常 (Panic): {}", info));
+    }));
+
+    write_raw_log(&base_dir, "正在初始化图形界面 (wgpu/DirectX)...");
+
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([760.0, 520.0])
@@ -1294,9 +1314,11 @@ fn main() -> eframe::Result<()> {
         ..Default::default()
     };
 
-    eframe::run_native(
+    if let Err(e) = eframe::run_native(
         "MES 前后端自动升级监控台",
         options,
         Box::new(|cc| Ok(Box::new(UpdaterApp::new(cc)))),
-    )
+    ) {
+        write_raw_log(&base_dir, &format!("图形界面启动失败: {}", e));
+    }
 }
